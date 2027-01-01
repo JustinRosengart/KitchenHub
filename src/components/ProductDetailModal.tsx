@@ -1,5 +1,6 @@
 import { X, Barcode, Clock, MapPin, Info, Weight, Tag, ShieldCheck, AlertTriangle } from 'lucide-react';
 import type { InventoryItemWithProduct } from '../types';
+import { getDaysLeft } from '../lib/expiry';
 
 const NutritionBar = ({ label, value, max, color, unit = 'g' }: { label: string; value: number; max: number; color: string; unit?: string }) => {
   const pct = Math.min((value / max) * 100, 100);
@@ -14,11 +15,6 @@ const NutritionBar = ({ label, value, max, color, unit = 'g' }: { label: string;
       </div>
     </div>
   );
-};
-
-const getDaysLeft = (dateString: string) => {
-  const diffTime = new Date(dateString).getTime() - new Date().setHours(0, 0, 0, 0);
-  return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 };
 
 const getExpiryInfo = (days: number) => {
