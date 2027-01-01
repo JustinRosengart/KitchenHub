@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Package, Clock, Trash2, AlertTriangle } from "lucide-react";
 import type { InventoryItemWithProduct } from "../types";
+import { getDaysLeft } from "../lib/expiry";
 import ProductDetailModal from "./ProductDetailModal";
 
 const InventoryView = ({
@@ -12,12 +13,6 @@ const InventoryView = ({
 }) => {
   const [selectedItem, setSelectedItem] =
     useState<InventoryItemWithProduct | null>(null);
-
-  const getDaysLeft = (dateString: string) => {
-    const diffTime =
-      new Date(dateString).getTime() - new Date().setHours(0, 0, 0, 0);
-    return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-  };
 
   const getStatusClass = (days: number) => {
     if (days < 0) return "text-red-500";
