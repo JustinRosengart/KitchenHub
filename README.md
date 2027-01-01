@@ -2,6 +2,8 @@
 
 A smart, high-performance kitchen inventory management app. Scan barcodes to track your supplies, monitor expiry dates, and let a local AI generate recipe ideas from your current stock.
 
+![KitchenHub Preview](docs/preview.png)
+
 ## 🚀 Features
 
 - **Smart Barcode Scanning** – Support for physical USB/Bluetooth scanners (HID mode) and manual barcode entry.
