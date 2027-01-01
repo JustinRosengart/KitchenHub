@@ -1,3 +1,5 @@
+import { apiFetch } from "./apiFetch";
+
 const BASE = "/ollama";
 
 export interface OllamaModel {
@@ -8,7 +10,7 @@ export interface OllamaModel {
 /** Gibt alle lokal installierten Modelle zurück. */
 export async function fetchOllamaModels(): Promise<OllamaModel[]> {
   try {
-    const res = await fetch(`${BASE}/api/tags`, {
+    const res = await apiFetch(`${BASE}/api/tags`, {
       signal: AbortSignal.timeout(4000),
     });
     if (!res.ok) return [];
@@ -38,7 +40,7 @@ export async function generateOllamaRecipe(
     `Erstelle 2 konkrete, leckere Rezeptideen auf Deutsch. Nutze Markdown mit ## für Rezepttitel, ` +
     `**fett** für wichtige Schritte, und Listen für Zutaten/Zubereitung.`;
 
-  const response = await fetch(`${BASE}/api/generate`, {
+  const response = await apiFetch(`${BASE}/api/generate`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ model, prompt, stream: true }),

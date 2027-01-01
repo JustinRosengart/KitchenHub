@@ -1,4 +1,6 @@
 import type { Product, NutritionInfo } from '../types';
+import { findDemoProduct } from '../demo/demoData';
+import { IS_DEMO } from '../demo/isDemo';
 
 const BASE_URL = 'https://world.openfoodfacts.org/api/v2/product';
 
@@ -77,6 +79,10 @@ function pickCategory(categories?: string): string | undefined {
  * Gibt `null` zurück wenn das Produkt nicht gefunden wurde.
  */
 export async function fetchProductByBarcode(barcode: string): Promise<Product | null> {
+  if (IS_DEMO) {
+    const demoProduct = findDemoProduct(barcode);
+    if (demoProduct) return demoProduct;
+  }
   try {
     const url = `${BASE_URL}/${barcode}?fields=product_name,product_name_de,brands,categories,categories_tags,quantity,image_front_url,image_front_small_url,origins,origins_tags,conservation_conditions,nutriments`;
     

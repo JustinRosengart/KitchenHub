@@ -5,6 +5,8 @@ import ScannerView from "./components/ScannerView";
 import InventoryView from "./components/InventoryView";
 import RecipeView from "./components/RecipeView";
 import { supabase } from "./lib/supabaseClient";
+import { apiFetch } from "./lib/apiFetch";
+import { IS_DEMO } from "./demo/isDemo";
 
 type StatusState = "checking" | "online" | "offline";
 
@@ -27,7 +29,7 @@ export default function App() {
 
   const checkOllamaStatus = async () => {
     try {
-      const res = await fetch("/ollama/api/tags", {
+      const res = await apiFetch("/ollama/api/tags", {
         signal: AbortSignal.timeout(3000),
       });
       setOllamaStatus(res.ok ? "online" : "offline");
@@ -219,6 +221,13 @@ export default function App() {
           </div>
         </div>
       </header>
+
+      {IS_DEMO && (
+        <p className="shrink-0 px-6 py-2 bg-blue-50 text-blue-800 text-xs text-center">
+          <strong>Demo:</strong> Beispieldaten und vorbereitete Rezepte statt Supabase und
+          Ollama. Änderungen bleiben in deinem Browser und sind nach dem Neuladen weg.
+        </p>
+      )}
 
       <main className="flex-1 overflow-y-auto flex flex-col relative z-0">
         {currentView === "scan" && (

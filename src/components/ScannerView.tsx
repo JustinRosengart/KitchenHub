@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from "react";
 import { Barcode, Check, X, Loader2, PlusCircle, MinusCircle } from "lucide-react";
 import type { InventoryItemWithProduct, Product } from "../types";
 import { fetchProductByBarcode } from "../lib/openFoodFacts";
+import DemoBarcodes from "../demo/DemoBarcodes";
+import { IS_DEMO } from "../demo/isDemo";
 
 type ScanMode = "add" | "consume";
 
@@ -183,6 +185,10 @@ const ScannerView = ({ onSave, onConsume, inventoryItems }: Props) => {
               <div className={`w-2.5 h-2.5 rounded-full animate-pulse ${mode === "add" ? "bg-blue-500" : "bg-orange-400"}`}></div>
               Warte auf Scan...
             </div>
+
+            {IS_DEMO && (
+              <DemoBarcodes mode={mode} inventoryItems={inventoryItems} onPick={handleScan} />
+            )}
 
             {/* Manuelle Eingabe */}
             <div className="w-full mt-6 pt-6 border-t border-slate-100">

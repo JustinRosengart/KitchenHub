@@ -51,6 +51,19 @@ A smart, high-performance kitchen inventory management app. Scan barcodes to tra
 
 The Vite dev server is configured to proxy requests to Supabase and Ollama, eliminating CORS issues during development.
 
+## 🧪 Demo Mode
+
+The demo runs entirely in the browser, without Supabase, Ollama or a login:
+
+```bash
+npm run dev:demo     # local demo
+npm run build:demo   # static build in dist/
+```
+
+It starts with made-up sample products and streams prepared recipes instead of real model output. Changes are kept in memory and reset on reload. Barcodes that are not part of the sample data are still looked up on OpenFoodFacts.
+
+`wrangler.jsonc` deploys the demo build to Cloudflare Workers with `npx wrangler deploy`.
+
 ## 🗄️ Database Schema
 
 ### `products`
