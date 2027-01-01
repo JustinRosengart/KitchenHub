@@ -62,7 +62,7 @@ npm run build:demo   # static build in dist/
 
 It starts with made-up sample products and streams prepared recipes instead of real model output. Changes are kept in memory and reset on reload. Barcodes that are not part of the sample data are still looked up on OpenFoodFacts.
 
-`wrangler.jsonc` deploys the demo build to Cloudflare Workers with `npx wrangler deploy`.
+This code lives only on the long-lived `demo` branch, which is not merged into `main`. Cloudflare Workers builds and deploys this branch using `wrangler.jsonc`. To update the demo, merge `main` into `demo`.
 
 ## 🗄️ Database Schema
 
