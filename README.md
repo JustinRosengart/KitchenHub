@@ -55,7 +55,7 @@ The Vite dev server is configured to proxy requests to Supabase and Ollama, elim
 
 ## 🧪 Demo Mode
 
-The demo runs entirely in the browser, without Supabase, Ollama or a login:
+The demo at [kitchenhub.rosengart.io](https://kitchenhub.rosengart.io) runs entirely in the browser, without Supabase, Ollama or a login:
 
 ```bash
 npm run dev:demo     # local demo
